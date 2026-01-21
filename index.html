@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fuerza y Causa Republicana - Asunción</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --colorado: #FF0000;
+            --blanco: #ffffff;
+            --fondo-gris: #f8f9fa;
+            --texto: #2d3436;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            color: var(--texto);
+            background: linear-gradient(135deg, var(--colorado) 50%, var(--fondo-gris) 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .header-logo {
+            background: var(--blanco);
+            padding: 25px 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-top {
+            font-family: 'Archivo Black', sans-serif;
+            color: var(--colorado);
+            font-size: clamp(0.7rem, 4vw, 1.4rem);
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .logo-main {
+            font-family: 'Archivo Black', sans-serif;
+            color: var(--colorado);
+            font-size: clamp(2.2rem, 15vw, 8rem); 
+            line-height: 0.9;
+            text-transform: uppercase;
+        }
+
+        .letra-a { position: relative; display: inline-block; }
+        .letra-a::after {
+            content: "★";
+            position: absolute;
+            color: var(--blanco);
+            font-size: 0.48em;
+            top: 52%; 
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            width: 94%;
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 25px 15px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-top: 8px solid var(--colorado);
+        }
+
+        h1.main-title {
+            color: var(--colorado);
+            text-align: center;
+            font-size: clamp(1.2rem, 5vw, 1.8rem);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .normativa-alert {
+            background: #fff5f5;
+            border: 1px solid #ffe3e3;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: var(--colorado);
+            font-size: 1.05rem;
+            margin-top: 25px;
+            border-bottom: 2px solid #f1f1f1;
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        ul { list-style: none; padding: 0; margin: 0; }
+        ul li {
+            display: grid;
+            grid-template-columns: 20px 1fr;
+            gap: 10px;
+            align-items: start;
+            padding: 10px 0;
+            border-bottom: 1px solid #f8f8f8;
+            font-size: 0.92rem;
+            line-height: 1.4;
+        }
+
+        ul li::before {
+            content: "•";
+            color: var(--colorado);
+            font-weight: bold;
+            font-size: 1.6rem;
+            line-height: 1.1;
+            text-align: center;
+        }
+
+        .observacion-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 0.88rem;
+            border-radius: 4px;
+        }
+
+        .plazo-box {
+            background: var(--colorado);
+            color: white;
+            padding: 15px;
+            border-radius: 6px;
+            display: block;
+            text-align: center;
+            margin: 20px 0;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .de-box {
+            border: 2px dashed var(--colorado);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .de-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .aporte-section {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 35px;
+            border: 1px solid #eee;
+        }
+
+        .aporte-title {
+            color: #000;
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .aporte-title span { color: var(--colorado); }
+
+        .aporte-intro {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #444;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .info-card {
+            border: 2px solid var(--colorado);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .info-card strong { color: #000; }
+        .info-card div { font-size: 0.85rem; line-height: 1.5; }
+
+        .alias-box {
+            background: #fff;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .warning-icon {
+            background: var(--colorado);
+            color: white;
+            width: 40px;
+            min-width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.8rem;
+        }
+
+        .contacto-info {
+            text-align: center;
+            font-size: 0.85rem;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .disclaimer-final {
+            font-size: 0.8rem;
+            font-style: italic;
+            color: #222;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .footer-nota-roja {
+            background: var(--colorado);
+            color: white;
+            padding: 15px;
+            border-radius: 30px 0 30px 0;
+            font-size: 0.8rem;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 480px) {
+            .info-card { flex-direction: column; text-align: center; padding: 10px; }
+            .alias-box { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <audio id="musicaFondo" loop src="VUELVEELTRACTORAMARILLO.mpeg"></audio>	
+
+    <header class="header-logo">
+        <div class="logo-top">Fuerza y Causa Republicana por</div>
+        <div class="logo-main"><span class="letra-a">A</span>SUNCION</div>
+    </header>
+
+    <main class="container">
+        <h1 class="main-title">Requisitos Oficiales Precandidaturas 2026</h1>
+        
+        <div class="normativa-alert">
+            <strong>Base normativa:</strong> Resolución N° 228/2025 del Tribunal Electoral Partidario, Código Electoral (Ley N° 834/96), Ley N° 6359/19 y Estatuto del Partido Colorado.
+        </div>
+
+        <section>
+            <h2>I. Precandidato a Intendente</h2>
+            <ul>
+                <li><span>Mayor de 22 años cumplidos al 02/11/2026 (Ley Nº 6910/2022).</span></li>
+                <li><span>Ciudadano paraguayo, natural del municipio o residencia en él de por lo menos cinco (5) años.</span></li>
+                <li><span>Antigüedad mínima de un (1) año cumplido como afiliado o a cumplir hasta el 06/06/2026 (Art. 121 y 122 E.P.).</span></li>
+                <li><span><strong>Reelección:</strong> Podrá ser reelecto en el periodo inmediato por una sola vez de manera consecutiva o alternada. Si es inmediata, deberá renunciar al cargo tres meses antes de la fecha de las elecciones (Art. 257 Ley 834/96 mod. Ley 5376/14).</span></li>
+            </ul>
+
+            <h2>II. Precandidato a Concejal</h2>
+            <ul>
+                <li><span>Mayor de 20 años cumplidos al 02/11/2026 (Ley Nº 6910/2022).</span></li>
+                <li><span>Ciudadano paraguayo, natural del municipio o residencia en él de por lo menos tres (3) años.</span></li>
+                <li><span>Antigüedad mínima de un (1) año cumplido como afiliado o a cumplir hasta el 06/06/2026 (Art. 121 y 122 E.P.).</span></li>
+                <li><span>Los miembros de las juntas municipales podrán ser reelectos (Art. 257 Ley 834/96 mod. Ley 5376/14).</span></li>
+                <li><span><strong>Cuotas de Participación:</strong> Deberá participar la <strong>Mujer</strong> como precandidata en cada cinco lugares de la lista de <strong>Precandidaturas Titulares y Suplentes</strong> conforme al Art. 24 y 25 del Reglamento Electoral Partidario e inc. r) del Art. 32 de la <strong>Ley N° 834/96</strong> y el <strong>Joven</strong> hasta 30 años de edad con un mínimo del 20% del total de la lista conforme al Art. 72 del <strong>Estatuto Partidario</strong>.</span></li>
+            </ul>
+
+            <div class="observacion-box">
+                <strong>Inhabilidades y Extranjeros:</strong> Los candidatos no deben estar comprendidos en las inhabilidades previstas en la CN y leyes electorales. Los extranjeros con radicación definitiva tienen los mismos derechos que los ciudadanos paraguayos (Ley 6910/2022).
+            </div>
+            
+            <div class="observacion-box" style="background: #f8f9fa; border-left-color: var(--colorado);">
+                <strong>Observación Crítica:</strong> Los candidatos no naturales del municipio DEBEN agregar Certificado de Vida y Residencia (Juzgado de Paz) que acredite 3 o 5 años de residencia según corresponda, para prevenir posibles impugnaciones.
+            </div>
+        </section>
+
+        <section>
+            <h2>III. Documentación (3 Carpetas Rojas)</h2>
+            <p style="font-size: 0.85rem; margin-bottom: 10px;">La documentación de titulares y suplentes deberá presentarse en tres carpetas de color rojo con:</p>
+            <ul>
+                <li><span><strong>1. Formulario original de Aceptación de Candidatura:</strong> Con firma certificada por Escribano Público o Juez de Paz (Art. 58 num. 6 REP).</span></li>
+                <li><span><strong>2. Cédula de Identidad:</strong> Fotocopia vigente autenticada por Escribano Público o Juez de Paz (Art. 58 num. 4 y 5 REP).</span></li>
+                <li><span><strong>3. Aporte Partidario:</strong> Fotocopia simple de recibo de pago. Deben estar al día hasta el mes de Julio de 2026 (Art. 69 inc. g E.P.).</span></li>
+                <li><span><strong>4. Foto Digital:</strong> Formato JPG (1000x1000), fondo blanco, indumentaria roja o blanca. El archivo debe nombrarse: "Nombre_Seudonimo_NroCedula".</span></li>
+                <li><span><strong>5. Otros:</strong> Demás requisitos establecidos en la Ley Municipal.</span></li>
+            </ul>
+
+            <span class="plazo-box">PLAZO DE PRESENTACIÓN:<br>2 AL 10 DE FEBRERO DE 2026<br><small>(Hasta las 15:00 hs)</small></span>
+        </section>
+
+        <section class="de-box">
+            <h2 style="margin-top: 0; border: none;">Declaraciones Económicas Obligatorias</h2>
+            <div class="de-item"><span>☐</span> Declaración de Ingresos y Gastos de Campaña (DIGC).</div>
+            <div class="de-item"><span>☐</span> Declaración de Interés Económico Vinculado (DIEV).</div>
+            <p style="font-size: 0.8rem; color: #666; margin-top: 10px;">* Presentación dentro de los 5 días posteriores a la oficialización.</p>
+        </section>
+
+        <div class="aporte-section">
+            <div class="aporte-title">APORTE <span>PARTIDARIO</span></div>
+            <div class="aporte-intro">
+                También puede abonar su cuota partidaria siguiendo estos simples pasos.<br>
+                Realizar depósitos o transferencia bancaria con los siguientes datos:
+            </div>
+            
+            <div class="info-card">
+                <div style="font-size: 1.8rem; color: var(--colorado);">★</div>
+                <div>
+                    <strong>Razón Social:</strong> ASOCIACIÓN NACIONAL REPUBLICANA<br>
+                    <strong>R.U.C:</strong> 80008020-3<br>
+                    <strong>Concepto:</strong> Aporte Partidario + Número de Cédula
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div style="font-weight: bold; color: #004a99; font-size: 1.2rem;">BNF</div>
+                <div>
+                    <strong>CUENTA HABILITADA</strong><br>
+                    BANCO NACIONAL DE FOMENTO N° 821401/7<br>
+                    ASOCIACIÓN NACIONAL REPUBLICANA - Contrib. Econ. Estatutaria.
+                </div>
+            </div>
+
+            <div class="alias-box">
+                <div class="warning-icon">!</div>
+                <div>
+                    <strong>ALIAS:</strong><br>
+                    <strong>RUC: 80008020-3</strong>
+                </div>
+            </div>
+
+            <div class="contacto-info">
+                Enviar la imagen de la Boleta del depósito o comprobante de transferencia donde conste el número de operación al:<br>
+                <strong>aportesanrpc@gmail.com</strong> o al <strong>0984 92 18 09</strong>
+                
+                <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee;">
+                    <strong>Consulta de Cuentas de Aportes Partidarios:</strong><br>
+                    <a href="https://wa.me/595984921809" style="color: #25D366; text-decoration: none; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; gap: 5px; margin-top: 5px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.937 3.659 1.432 5.628 1.433h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                        +595 984 921809
+                    </a>
+                </div>
+            </div>
+
+            <div class="disclaimer-final">
+                No olvides agregar en el <strong>mensaje</strong> su nombre completo y su número de cédula para confirmar y aplicar su aporte partidario.
+            </div>
+
+            <div class="footer-nota-roja">
+                <strong>Importante:</strong> La Transferencia Bancaria realizada con posterioridad a las 15 Hs, serán imputadas al día siguiente hábil de la operación.
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Fuerza y Causa Republicana - Asunción, Paraguay.
+    </footer>
+
+    <script>
+        document.addEventListener('click', function() {
+            var audio = document.getElementById("musicaFondo");
+            audio.play();
+        }, { once: true });
+    </script>
+</body>
+</html>
